@@ -66,4 +66,4 @@ flutter test
 ## Автор
 
 Рукасов Владислав Ік-42
-Репозиторій: https://github.com/vldxrks/Practice_works_2_semester
+Відео: https://youtu.be/Ni-JiY0zxv0
