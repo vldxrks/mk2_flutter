@@ -1,73 +1,25 @@
-# МК2: Flutter Advanced
+# Flutter Storage, Networking and Tests
 
-Навчальний застосунок на Flutter для модульного контролю 2 з дисципліни «Програмування для мобільних платформ» (теми 9–12: збереження даних, мережа, тестування).
+Mobile Programming, module assessment 2. Vladyslav Rukasov, group IK-42.
 
-Головний екран містить три розділи, кожен відповідає окремому практичному завданню.
+The app has three screens:
 
-## Можливості
+| Screen | How it works |
+| --- | --- |
+| Search history | `SearchHistoryService` keeps up to ten recent queries in SharedPreferences. Blank input is ignored and a repeat search moves to the top. |
+| Notes | `NotesRepository` stores JSON in `notes.json` on mobile and in SharedPreferences on the web. A missing file starts an empty list. Invalid JSON produces an error message. |
+| Users | `UsersRepository` reads [JSONPlaceholder](https://jsonplaceholder.typicode.com/users) with a five-second timeout. After a successful request, the last response is available offline. |
 
-1. **Історія пошуку** (`lib/search.dart`)
-   - `SearchHistoryService` зберігає запити в SharedPreferences.
-   - Порожні рядки ігноруються, дублікати не створюються (повторний запит піднімається вгору), зберігається не більше 10 записів.
-   - Є методи `add`, `getAll`, `remove`, `clear`; історія залишається після перезапуску.
+Use `flutter create --platforms=web .` if the web platform files are missing, then run:
 
-2. **Нотатки у файлі** (`lib/notes.dart`)
-   - Модель `Note` (`id`, `title`, `body`, `updatedAt`) з `toJson` / `fromJson`.
-   - `NotesRepository` має методи `load`, `save` (створення й оновлення), `delete`.
-   - Дані лежать у `notes.json` у директорії документів; у вебі той самий JSON зберігається в SharedPreferences.
-   - Відсутній файл дає порожній список, пошкоджений JSON дає зрозуміле повідомлення без падіння.
-
-3. **Користувачі** (`lib/users.dart`)
-   - Дані з `https://jsonplaceholder.typicode.com/users`, модель `User` із вкладеною адресою.
-   - Стани: завантаження, помилка з кнопкою «Повторити», порожній список, дані.
-   - Таймаут 5 секунд і перевірка статус-коду.
-   - Остання успішна відповідь кешується й показується, коли мережі немає.
-
-4. **Тести** (`test/app_test.dart`)
-   - 4 unit-тести класу `Cart` (включно з перевіркою помилки).
-   - 1 widget-тест екрана історії пошуку.
-   - 2 тести `UsersRepository` з `MockClient`: успішна відповідь і статус 500.
-
-## Структура
-
-```
-lib/
-  main.dart     головний екран і навігація
-  search.dart   завдання 1
-  notes.dart    завдання 2
-  users.dart    завдання 3
-  cart.dart     клас Cart для тестів
-test/
-  app_test.dart завдання 4
-```
-
-## Залежності
-
-`shared_preferences`, `path_provider`, `http`.
-
-## Запуск
-
-```bash
-flutter create --platforms=web .
+```sh
 flutter pub get
 flutter run -d chrome
-```
-
-Для Android: `flutter create --platforms=android .`, потім `flutter run` з запущеним емулятором.
-
-## Тестування
-
-```bash
 flutter test
 ```
 
-Очікуваний результат: `All tests passed!` (7 тестів).
+To run on Android, use the Android platform files and select a running emulator. The seven tests cover cart operations, the history widget and two mocked HTTP responses. The app uses `shared_preferences`, `path_provider` and `http`.
 
-## Автор
+[Video walkthrough](https://youtu.be/Ni-JiY0zxv0)
 
-Рукасов Владислав Ік-42
-Відео: https://youtu.be/Ni-JiY0zxv0
-
-## Використання ШІ
-
-Інструмент: Claude (Anthropic). Мета: допомога з тестами та README. Код запущено, тести (`flutter test`) і всі завдання перевірено вручну, код розібрано самостійно.
+Claude (Anthropic) helped with the tests and original README. The submission records a manual walkthrough and a Flutter test run.
